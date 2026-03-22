@@ -43,6 +43,9 @@ dependencies {
     exclude(group = "javax.servlet")
     exclude(group = "commons-fileupload")
   }
+  // Add commons-io as direct dependency to ensure version 2.14.0 is used
+  // (transitive from nu.validator:validator brings 2.4, adding direct allows Gradle to resolve to higher version)
+  validatorConfiguration("commons-io:commons-io:2.14.0")
 }
 
 val validateHtml by
